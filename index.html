@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Spectral:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --card:#fdfbf6;
+    --ink:#2b2722;
+    --muted:#7c7263;
+    --line:#e3dac8;
+    --accent:#b5562f;     /* terracotta */
+    --accent-soft:#e9d8c4;
+    --sage:#6f7a5a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Spectral',Georgia,serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    padding:32px 20px;
+    display:flex;
+    justify-content:center;
+  }
+  .sheet{
+    width:100%;
+    max-width:680px;
+  }
+  header{
+    text-align:center;
+    margin-bottom:26px;
+  }
+  .kicker{
+    font-family:'Spectral',serif;
+    font-size:11px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:500;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(30px,6vw,42px);
+    line-height:1.05;
+    margin:6px 0 8px;
+    letter-spacing:-.01em;
+  }
+  header p{
+    font-size:14.5px;
+    color:var(--muted);
+    font-style:italic;
+    max-width:440px;
+    margin:0 auto;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 26px 22px;
+    margin-bottom:18px;
+    box-shadow:0 1px 0 #fff inset, 0 6px 20px -14px rgba(43,39,34,.4);
+  }
+  .card.backup{
+    background:linear-gradient(180deg,#fbf4ea,#f8efe0);
+    border-color:var(--accent-soft);
+  }
+  .card-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:4px;
+  }
+  .num{
+    font-family:'Fraunces',serif;
+    font-size:13px;
+    color:#fff;
+    background:var(--accent);
+    width:24px;height:24px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;
+    transform:translateY(2px);
+  }
+  .backup .num{background:var(--sage)}
+  .card h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:21px;
+    letter-spacing:-.01em;
+  }
+  .card .sub{
+    font-size:12.5px;
+    color:var(--muted);
+    margin:2px 0 16px 36px;
+    font-style:italic;
+  }
+  ul{list-style:none}
+  li{
+    display:flex;
+    align-items:flex-start;
+    gap:13px;
+    padding:9px 0;
+    border-top:1px dashed var(--line);
+    cursor:pointer;
+    user-select:none;
+  }
+  li:first-child{border-top:none}
+  .box{
+    width:19px;height:19px;
+    border:1.6px solid var(--accent);
+    border-radius:5px;
+    flex:0 0 auto;
+    margin-top:3px;
+    position:relative;
+    transition:background .15s ease;
+  }
+  .backup .box{border-color:var(--sage)}
+  li.done .box{background:var(--accent)}
+  .backup li.done .box{background:var(--sage)}
+  li.done .box::after{
+    content:"";
+    position:absolute;
+    left:5.5px;top:1.5px;
+    width:5px;height:10px;
+    border:solid #fff;
+    border-width:0 2px 2px 0;
+    transform:rotate(42deg);
+  }
+  .txt b{
+    font-weight:500;
+    font-size:15.5px;
+  }
+  .txt span{
+    display:block;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:1px;
+  }
+  li.done .txt b{text-decoration:line-through;color:var(--muted)}
+  .tagline{
+    margin-top:14px;
+    padding-top:13px;
+    border-top:1px solid var(--accent-soft);
+    font-family:'Fraunces',serif;
+    font-size:14px;
+    font-style:italic;
+    color:var(--accent);
+    text-align:center;
+  }
+  footer{
+    text-align:center;
+    margin-top:8px;
+    font-family:'Fraunces',serif;
+    font-size:13px;
+    color:var(--muted);
+    font-style:italic;
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .card{box-shadow:none;break-inside:avoid}
+    li{cursor:default}
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <div class="kicker">Compounding, one day at a time</div>
+      <h1>The Small Daily Plan</h1>
+      <p>The goal isn't a perfect day. It's to be slightly more undeniable than yesterday.</p>
+    </header>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="num">A</div>
+        <h2>Every Day &middot; the core four</h2>
+      </div>
+      <div class="sub">If you do these, the day counts. Nothing else required.</div>
+      <ul>
+        <li><span class="box"></span><span class="txt"><b>One focused block</b><span>Study <em>or</em> portfolio &mdash; pick one, go deep.</span></span></li>
+        <li><span class="box"></span><span class="txt"><b>Industry pulse &middot; 15 min</b><span>Skim one source so the field stops feeling foggy.</span></span></li>
+        <li><span class="box"></span><span class="txt"><b>Money log &middot; 2 min</b><span>What came in, what went out. That's it.</span></span></li>
+        <li><span class="box"></span><span class="txt"><b>Reset &middot; one real thing</b><span>Rest you don't apologise for. Burnout is the threat.</span></span></li>
+      </ul>
+      <div class="tagline">Before bed: write tomorrow's ONE priority.</div>
+    </div>
+
+    <div class="card backup">
+      <div class="card-head">
+        <div class="num">B</div>
+        <h2>Crunch / On-the-go &middot; the floor</h2>
+      </div>
+      <div class="sub">Running out the door? This is the "never a zero day" version &mdash; under 20 min, total.</div>
+      <ul>
+        <li><span class="box"></span><span class="txt"><b>10 min on the one thing</b><span>Whatever matters most today. Timer on, just start.</span></span></li>
+        <li><span class="box"></span><span class="txt"><b>One headline</b><span>Skim a single industry update on your phone.</span></span></li>
+        <li><span class="box"></span><span class="txt"><b>30-sec money note</b><span>Log it before it slips your mind.</span></span></li>
+        <li><span class="box"></span><span class="txt"><b>Tomorrow's priority</b><span>One line, so future-you starts clear.</span></span></li>
+      </ul>
+      <div class="tagline">A small day still counts. Protect the streak, not the perfection.</div>
+    </div>
+
+    <footer>Depth in one lane &middot; literacy across many &middot; consistency over intensity</footer>
+  </div>
+
+<script>
+  document.querySelectorAll('li').forEach(function(li){
+    li.addEventListener('click', function(){ li.classList.toggle('done'); });
+  });
+</script>
+</body>
+</html>
